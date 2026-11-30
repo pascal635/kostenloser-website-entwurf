@@ -9,6 +9,9 @@
       ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500
     });
     window.RIJAM_AW_ID = 'AW-17742258783';
+    // Conversion-Label fuer Kontakt-Klicks (WhatsApp, Telefon, Messenger, E-Mail).
+    // Solange leer, wird nichts gemessen. Label kommt aus der Conversion-Aktion im Google-Ads-Konto.
+    window.RIJAM_CONTACT_LABEL = 'n6aUCK_-ycIdEN_ElYxC'; // Aktion "Kontakt-Klick (WhatsApp, Telefon, Messenger)", ID 7924252463, sekundaer
     window.rijamLoadAds = function () {
       if (window.__rijamAdsLoaded) return;
       window.__rijamAdsLoaded = true;
@@ -107,6 +110,17 @@
           return window.rijamCompressImage(f).then(function (nf) { if (nf && nf !== f) window.rijamSetInputFile(inp, nf); });
         }));
       };
+
+      // Kontakt-Klicks als Google-Ads-Conversion messen: WhatsApp, Telefon, Telegram, Signal, Viber, E-Mail.
+      // Feuert nur nach Cookie-Zustimmung und nur mit hinterlegtem Label. Ein Klick ist ein Kontaktversuch,
+      // keine bestaetigte Anfrage. Capture-Phase, damit kein anderer Handler den Klick vorher abfaengt.
+      var CONTACT_RE = /^(https:\/\/wa\.me\/|tel:|https:\/\/t\.me\/|https:\/\/signal\.me\/|viber:|mailto:)/i;
+      document.addEventListener('click', function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+        if (!a || !CONTACT_RE.test(a.getAttribute('href') || '')) return;
+        if (!window.__rijamAdsLoaded || !window.RIJAM_CONTACT_LABEL) return;
+        gtag('event', 'conversion', { send_to: window.RIJAM_AW_ID + '/' + window.RIJAM_CONTACT_LABEL, transport_type: 'beacon' });
+      }, true);
 
       // Web3Forms: Absenden per AJAX mit Inline-Erfolgsmeldung (kein Fremdseiten-Redirect)
       document.querySelectorAll('form[data-web3form]').forEach(function (form) {
