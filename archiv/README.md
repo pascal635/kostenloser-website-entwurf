@@ -14,3 +14,4 @@ noch das neue Repo.
 | `energiepartner-regensburg` | [`Likovo-Agency/energiepartner-regensburg`](https://github.com/Likovo-Agency/energiepartner-regensburg) | 24.11.2026 |
 | `hristev-service` | [`Likovo-Agency/hristev-service`](https://github.com/Likovo-Agency/hristev-service) | 24.11.2026 |
 | `gebaeudeservice-nauendorff` | [`Likovo-Agency/gebaeudeservice-nauendorff`](https://github.com/Likovo-Agency/gebaeudeservice-nauendorff) | 24.11.2026 |
+| `rijam` | [`Likovo-Agency/rijam-site`](https://github.com/Likovo-Agency/rijam-site) | 02.12.2026 |
